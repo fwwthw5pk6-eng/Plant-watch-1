@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#262c32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Plant Watch">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Plant Watch – Crushing & Screening</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{--bg:#e9ebe8;--card:#fff;--ink:#1c2126;--mute:#5c6670;--line:#d3d8d4;--steel:#262c32;--steelink:#f1f3f0;--ok:#2f7d4f;--okbg:#dff0e5;--warn:#8a5a00;--warnbg:#fde9b0;--crit:#b3261e;--critbg:#f9d8d5;--acc:#e8a900;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15191d;--card:#20262b;--ink:#eceeea;--mute:#9aa4ad;--line:#343c43;--steel:#0e1114;--ok:#6fcf93;--okbg:#1d3a2a;--warn:#f2c14e;--warnbg:#44350f;--crit:#ff8a80;--critbg:#4a1f1c}}
+:root[data-theme="dark"]{--bg:#15191d;--card:#20262b;--ink:#eceeea;--mute:#9aa4ad;--line:#343c43;--steel:#0e1114;--ok:#6fcf93;--okbg:#1d3a2a;--warn:#f2c14e;--warnbg:#44350f;--crit:#ff8a80;--critbg:#4a1f1c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Barlow,system-ui,sans-serif}
+body{padding-bottom:84px}
+h1,h2,h3{font-family:'Barlow Condensed',Barlow,sans-serif;margin:0;letter-spacing:.2px}
+header{background:var(--steel);color:var(--steelink);padding:14px 16px;border-bottom:4px solid var(--acc);display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h1{font-size:24px}
+header small{display:block;color:#aab3ba;font-weight:400;font-size:13px}
+.hrs{background:none;border:1px solid #556;color:var(--steelink);border-radius:8px;padding:6px 10px;font:600 15px Barlow;min-height:44px}
+main{padding:12px;max-width:640px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.tile{border-radius:10px;padding:10px;text-align:left;border:0;font:inherit;color:inherit}
+.tile b{display:block;font:700 34px/1 'Barlow Condensed'}
+.tile span{font-size:13px}
+.t-crit{background:var(--critbg);color:var(--crit)}.t-warn{background:var(--warnbg);color:var(--warn)}.t-ok{background:var(--okbg);color:var(--ok)}
+h2{font-size:20px;margin:16px 2px 8px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.name{font-weight:600}.sub{color:var(--mute);font-size:13px}
+.badge{font:600 13px Barlow;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.b-ok{background:var(--okbg);color:var(--ok)}.b-warn{background:var(--warnbg);color:var(--warn)}.b-crit{background:var(--critbg);color:var(--crit)}
+.bar{height:10px;border-radius:5px;background:var(--line);margin:8px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%}
+.f-ok{background:var(--ok)}.f-warn{background:var(--acc)}.f-crit{background:var(--crit)}
+.btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+button.b{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Barlow}
+button.p{background:var(--steel);color:var(--steelink);border-color:var(--steel)}
+button.danger{border-color:var(--crit);color:var(--crit)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:4px}
+.chip{flex:none;min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Barlow}
+.chip.on{background:var(--steel);color:var(--steelink);border-color:var(--steel)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--steel);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px);border-top:1px solid #000;z-index:5}
+nav button{background:none;border:0;color:#aab3ba;padding:10px 0 9px;font:600 13px Barlow;min-height:56px}
+nav button.on{color:#fff;box-shadow:inset 0 3px 0 var(--acc)}
+nav svg{display:block;margin:0 auto 2px}
+.sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:640px;border-radius:14px 14px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:500 16px Barlow;background:var(--bg);color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{min-height:46px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Barlow}
+.seg button.on.s-low{border-color:var(--ok);background:var(--okbg)}.seg button.on.s-med{border-color:var(--acc);background:var(--warnbg)}.seg button.on.s-high{border-color:var(--crit);background:var(--critbg)}
+.empty{text-align:center;color:var(--mute);padding:24px 10px}
+.prog{font-weight:600;margin:0 2px 8px}
+.chk{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.chk:first-of-type{border-top:0}
+.chk .btns{margin:0;flex:none}
+.chk button{min-width:62px}
+.chk button.on-ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.chk button.on-def{background:var(--crit);color:#fff;border-color:var(--crit)}
+</style>
+</head>
+<body>
+<header><div><h1>Plant Watch</h1><small id="sh">Mobile crushing &amp; screening</small></div><button class="hrs" id="hb" onclick="hoursSheet()"></button></header>
+<main id="m"></main>
+<nav id="nav"></nav>
+<div id="sheet"></div>
+<script>
+var KEY='plantwatch_v1',TODAY=new Date().toISOString().slice(0,10);
+var UNITS=['Feeder','Jaw crusher','Cone crusher','Screen box','Conveyors','Power & hydraulics','Tracks'];
+var DEF_PARTS=[
+['Feeder','Grizzly bars',800],['Feeder','Hopper liners',1500],['Feeder','Feeder drive bearings',4000],
+['Jaw crusher','Fixed jaw plate',600],['Jaw crusher','Swing jaw plate',600],['Jaw crusher','Toggle plate',3000],['Jaw crusher','Flywheel bearings',6000],
+['Cone crusher','Mantle',700],['Cone crusher','Concave',700],['Cone crusher','Eccentric bushing',5000],['Cone crusher','Lube oil filter',500],
+['Screen box','Top deck mesh',400],['Screen box','Bottom deck mesh',500],['Screen box','Vibrator bearings',3500],['Screen box','Isolation springs',5000],
+['Conveyors','Main belt',6000],['Conveyors','Return idlers',3000],['Conveyors','Belt scrapers',1000],['Conveyors','Head drum lagging',2500],
+['Power & hydraulics','Hydraulic hoses',4000],['Power & hydraulics','Engine air filter',500],['Power & hydraulics','Hydraulic oil filter',1000],['Power & hydraulics','Engine fuel filter',500],
+['Tracks','Track pads',3500],['Tracks','Track rollers',5000]];
+var ROUND=[
+['Feeder','Hopper liners – cracks or missing bolts'],['Feeder','Grizzly bars – bent or worn through'],
+['Jaw crusher','Jaw plates – wear and loose wedges'],['Jaw crusher','Unusual noise or vibration'],
+['Cone crusher','Oil temperature and flow normal'],['Cone crusher','Dust seal condition'],
+['Screen box','Mesh – holes, blinding, loose clips'],['Screen box','Side plates and spring condition'],
+['Conveyors','Belt tracking and tears'],['Conveyors','Idlers seized or noisy'],['Conveyors','Skirting and scraper gap'],
+['Power & hydraulics','Hydraulic leaks at hoses and fittings'],['Power & hydraulics','Engine coolant and oil levels'],['Power & hydraulics','Guards and e-stops in place'],
+['Tracks','Track tension and pad damage']];
+var S,tab='dash',unitF='All',defF='open',sel={};
+function load(){try{var r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}
+ return{hours:1200,defects:[],checks:{},parts:DEF_PARTS.map(function(p,i){return{id:'p'+i,u:p[0],n:p[1],life:p[2],fit:Math.max(0,1200-Math.round(p[2]*[.35,.55,.8,.92,.2,.65][i%6])),m:null}})}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+S=load();
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function usedPct(p){return Math.max(0,(S.hours-p.fit)/p.life*100)}
+function pct(p){return Math.max(usedPct(p),p.m==null?0:p.m)}
+function openDefs(pid){return S.defects.filter(function(d){return d.st==='open'&&d.pid===pid})}
+function status(p){var v=pct(p),o=openDefs(p.id),lv=v>=90?2:v>=70?1:0;
+ o.forEach(function(d){lv=Math.max(lv,d.sev==='high'?2:d.sev==='med'?1:0)});return lv}
+var SL=['OK','Watch','Replace now'],SC=['ok','warn','crit'];
+function hrsLeft(p){return Math.round(p.life*(1-pct(p)/100))}
+function badge(l){return'<span class="badge b-'+SC[l]+'">'+(l===2?'✕ ':l===1?'! ':'✓ ')+SL[l]+'</span>'}
+
+function render(){
+ document.getElementById('hb').textContent=S.hours.toLocaleString()+' h ✎';
+ var h=tab==='dash'?dash():tab==='parts'?parts():tab==='def'?defs():round();
+ document.getElementById('m').innerHTML=h;
+ var T=[['dash','Overview','M3 12l9-8 9 8v8h-6v-6H9v6H3z'],['parts','Parts','M12 8a4 4 0 100 8 4 4 0 000-8zM11 2h2v3h-2zM11 19h2v3h-2zM2 11h3v2H2zM19 11h3v2h-3z'],['def','Defects','M12 2L1 21h22zM11 10h2v5h-2zM11 17h2v2h-2z'],['round','Walk-round','M9 16l-4-4 1.4-1.4L9 13.2l8.6-8.6L19 6z']];
+ var n=S.defects.filter(function(d){return d.st==='open'}).length;
+ document.getElementById('nav').innerHTML=T.map(function(t){return'<button class="'+(tab===t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="'+t[2]+'"/></svg>'+t[1]+(t[0]==='def'&&n?' ('+n+')':'')+'</button>'}).join('');
+}
+function go(t){tab=t;render();window.scrollTo(0,0)}
+
+function partCard(p,full){
+ var l=status(p),v=Math.min(100,pct(p)),o=openDefs(p.id).length;
+ var h='<div class="card"><div class="row"><div><div class="name">'+esc(p.n)+'</div><div class="sub">'+esc(p.u)+(p.m!=null?' · measured wear '+p.m+'%':'')+(o?' · '+o+' open defect'+(o>1?'s':''):'')+'</div></div>'+badge(l)+'</div>'
+ +'<div class="bar"><i class="f-'+SC[l]+'" style="width:'+v+'%"></i></div><div class="sub">'+Math.round(pct(p))+'% of life used · about '+hrsLeft(p).toLocaleString()+' h left</div>';
+ if(full)h+='<div class="btns"><button class="b" onclick="measureSheet(\''+p.id+'\')">Measure wear</button><button class="b" onclick="defSheet(\''+p.id+'\')">Log defect</button><button class="b danger" onclick="replaceSheet(\''+p.id+'\')">Replaced</button></div>';
+ return h+'</div>'}
+
+function dash(){
+ var c=[0,0,0];S.parts.forEach(function(p){c[status(p)]++});
+ var od=S.defects.filter(function(d){return d.st==='open'}).length;
+ var att=S.parts.filter(function(p){return status(p)>0}).sort(function(a,b){return status(b)-status(a)||pct(b)-pct(a)}).slice(0,6);
+ var soon=S.parts.filter(function(p){return status(p)===0}).sort(function(a,b){return hrsLeft(a)-hrsLeft(b)}).slice(0,3);
+ return'<div class="tiles"><button class="tile t-crit" onclick="unitF=\'All\';go(\'parts\')"><b>'+c[2]+'</b><span>Replace now</span></button><button class="tile t-warn" onclick="go(\'parts\')"><b>'+c[1]+'</b><span>Watch</span></button><button class="tile t-ok" onclick="go(\'def\')"><b>'+od+'</b><span>Open defects</span></button></div>'
+ +'<h2>Needs attention</h2>'+(att.length?att.map(function(p){return partCard(p,false)}).join(''):'<div class="card empty">Nothing flagged. All parts are within limits.</div>')
+ +'<h2>Next to wear out</h2>'+soon.map(function(p){return partCard(p,false)}).join('')
+ +'<div class="btns"><button class="b p" onclick="defSheet()">Log a defect</button><button class="b" onclick="go(\'round\')">Start walk-round</button></div>'}
+
+function parts(){
+ var u=['All'].concat(UNITS);
+ var h='<div class="chips">'+u.map(function(x){return'<button class="chip '+(unitF===x?'on':'')+'" onclick="unitF=\''+x+'\';render()">'+x+'</button>'}).join('')+'</div>';
+ var L=S.parts.filter(function(p){return unitF==='All'||p.u===unitF}).sort(function(a,b){return status(b)-status(a)||pct(b)-pct(a)});
+ return h+L.map(function(p){return partCard(p,true)}).join('')}
+
+function defs(){
+ var h='<div class="chips">'+[['open','Open'],['closed','Closed'],['all','All']].map(function(x){return'<button class="chip '+(defF===x[0]?'on':'')+'" onclick="defF=\''+x[0]+'\';render()">'+x[1]+'</button>'}).join('')+'</div><button class="b p" style="width:100%;margin-bottom:10px" onclick="defSheet()">+ Log defect</button>';
+ var L=S.defects.filter(function(d){return defF==='all'||d.st===defF}).sort(function(a,b){return b.ts-a.ts});
+ if(!L.length)return h+'<div class="card empty">No '+(defF==='all'?'':defF+' ')+'defects logged.</div>';
+ var SV={low:0,med:1,high:2},SN=['Low','Medium','High'];
+ return h+L.map(function(d){var p=S.parts.filter(function(x){return x.id===d.pid})[0];var s=SV[d.sev];
+  return'<div class="card"><div class="row"><div><div class="name">'+esc(p?p.n:'General')+'</div><div class="sub">'+esc(p?p.u:'')+' · '+new Date(d.ts).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})+'</div></div><span class="badge b-'+SC[s]+'">'+SN[s]+'</span></div><p style="margin:8px 0 0">'+esc(d.note||'No description')+'</p>'
+  +(d.st==='open'?'<div class="btns"><button class="b" onclick="closeDef(\''+d.id+'\')">Mark fixed</button></div>':'<div class="sub" style="margin-top:6px">Fixed '+new Date(d.fixed).toLocaleDateString()+'</div>')+'</div>'}).join('')}
+
+function round(){
+ var done=0;ROUND.forEach(function(r,i){if(S.checks[TODAY+'|'+i])done++});
+ var h='<div class="prog">Walk-round for '+new Date().toLocaleDateString([], {dateStyle:'medium'})+': '+done+' of '+ROUND.length+' checked</div><div class="bar"><i class="f-ok" style="width:'+done/ROUND.length*100+'%"></i></div>';
+ UNITS.forEach(function(u){var items=ROUND.map(function(r,i){return[r,i]}).filter(function(x){return x[0][0]===u});if(!items.length)return;
+  h+='<h2>'+u+'</h2><div class="card">'+items.map(function(x){var v=S.checks[TODAY+'|'+x[1]];
+   return'<div class="chk"><span>'+esc(x[0][1])+'</span><div class="btns"><button class="b '+(v==='ok'?'on-ok':'')+'" onclick="chk('+x[1]+',\'ok\')">OK</button><button class="b '+(v==='def'?'on-def':'')+'" onclick="chk('+x[1]+',\'def\')">Fault</button></div></div>'}).join('')+'</div>'});
+ return h}
+function chk(i,v){S.checks[TODAY+'|'+i]=v;save();render();
+ if(v==='def'){var r=ROUND[i],p=S.parts.filter(function(x){return x.u===r[0]})[0];defSheet(p&&p.id,r[1])}}
+
+/* sheets */
+function sheet(h){document.getElementById('sheet').innerHTML='<div class="sheetbg" onclick="if(event.target===this)closeSheet()"><div class="sheet">'+h+'</div></div>'}
+function closeSheet(){document.getElementById('sheet').innerHTML=''}
+function pname(id){var p=S.parts.filter(function(x){return x.id===id})[0];return p?p.n:''}
+function hoursSheet(){sheet('<h3>Plant hours</h3><label for="hv">Current engine hours</label><input id="hv" type="number" inputmode="numeric" value="'+S.hours+'"><div class="btns"><button class="b p" onclick="setHours()">Save hours</button><button class="b" onclick="closeSheet()">Cancel</button></div>')}
+function setHours(){var v=parseInt(document.getElementById('hv').value,10);if(v>=0){S.hours=v;save();closeSheet();render()}}
+function measureSheet(id){sheet('<h3>Measure wear</h3><div class="sub">'+esc(pname(id))+'</div><label for="mv">Wear measured (% of usable material gone)</label><input id="mv" type="number" inputmode="numeric" min="0" max="100" placeholder="e.g. 65"><div class="btns"><button class="b p" onclick="setM(\''+id+'\')">Save measurement</button><button class="b" onclick="closeSheet()">Cancel</button></div>')}
+function setM(id){var v=parseInt(document.getElementById('mv').value,10);if(v>=0&&v<=100){S.parts.forEach(function(p){if(p.id===id)p.m=v});save();closeSheet();render()}}
+function replaceSheet(id){sheet('<h3>Mark as replaced?</h3><p>'+esc(pname(id))+' will restart its life at '+S.hours.toLocaleString()+' h. Open defects stay open until you mark them fixed.</p><div class="btns"><button class="b p" onclick="doRep(\''+id+'\')">Yes, replaced</button><button class="b" onclick="closeSheet()">Cancel</button></div>')}
+function doRep(id){S.parts.forEach(function(p){if(p.id===id){p.fit=S.hours;p.m=null}});save();closeSheet();render()}
+function defSheet(pid,note){sel={pid:pid||S.parts[0].id,sev:'med'};
+ var opts=UNITS.map(function(u){return'<optgroup label="'+u+'">'+S.parts.filter(function(p){return p.u===u}).map(function(p){return'<option value="'+p.id+'"'+(p.id===sel.pid?' selected':'')+'>'+esc(p.n)+'</option>'}).join('')+'</optgroup>'}).join('');
+ sheet('<h3>Log defect</h3><label for="dp">Part</label><select id="dp">'+opts+'</select><label>Severity</label><div class="seg" id="sg"><button class="s-low" onclick="sev(\'low\')">Low</button><button class="s-med on" onclick="sev(\'med\')">Medium</button><button class="s-high" onclick="sev(\'high\')">High</button></div><div class="sub" style="margin-top:4px">High marks the part as Replace now until fixed.</div><label for="dn">What did you see?</label><textarea id="dn" rows="3" placeholder="Location, size, noise, leak rate…">'+esc(note||'')+'</textarea><div class="btns"><button class="b p" onclick="addDef()">Save defect</button><button class="b" onclick="closeSheet()">Cancel</button></div>')}
+function sev(s){sel.sev=s;var b=document.querySelectorAll('#sg button');for(var i=0;i<b.length;i++){b[i].classList.toggle('on',b[i].className.indexOf('s-'+s)>-1)}}
+function addDef(){S.defects.push({id:'d'+Date.now(),pid:document.getElementById('dp').value,sev:sel.sev,note:document.getElementById('dn').value.trim(),ts:Date.now(),st:'open'});save();closeSheet();render()}
+function closeDef(id){S.defects.forEach(function(d){if(d.id===id){d.st='closed';d.fixed=Date.now()}});save();render()}
+render();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+</body>
+</html>
